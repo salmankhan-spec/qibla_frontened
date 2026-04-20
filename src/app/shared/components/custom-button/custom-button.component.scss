@@ -1,0 +1,40 @@
+.btn {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(7, 31, 24, 0.25);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(233, 255, 247, 0.22);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(22, 199, 132, 0.22));
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.ghost {
+  background: transparent;
+}
+
+.danger {
+  background: rgba(255, 90, 121, 0.12);
+  border-color: rgba(255, 90, 121, 0.22);
+}
+

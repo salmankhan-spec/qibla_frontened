@@ -1,0 +1,50 @@
+<section class="grid cols-2">
+  <div class="card panel">
+    <app-qibla-widget [latLng]="latLng"></app-qibla-widget>
+  </div>
+
+  <div class="card panel">
+    <div class="panel-head">
+      <div class="h">{{ 'nearby.title' | translate }}</div>
+      <div class="sub" *ngIf="latLng">{{ 'nearby.using_location' | translate }}</div>
+      <div class="sub warn" *ngIf="locationError">{{ 'nearby.enable_location' | translate }}</div>
+    </div>
+
+    <div class="panel-body" *ngIf="loading">
+      <app-loader></app-loader>
+    </div>
+
+    <div class="panel-body" *ngIf="!loading">
+      <div class="list" *ngIf="masjids.length; else empty">
+        <a class="row" *ngFor="let m of masjids" [routerLink]="['/masjid', m.id]">
+          <div class="row-main">
+            <div class="name">
+              {{ m.name }}
+              <span class="pill verified" *ngIf="m.is_verified">Verified</span>
+            </div>
+            <div class="meta">{{ m.area_name || m.city || '' }} • {{ m.address }}</div>
+          </div>
+          <div class="row-side">
+            <div class="dist">{{ m.distance_km ?? '-' }} km</div>
+            <div class="cta">
+              <a
+                class="pill"
+                target="_blank"
+                rel="noreferrer"
+                [href]="'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lng"
+                (click)="$event.stopPropagation()"
+              >
+                {{ 'nearby.directions' | translate }}
+              </a>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <ng-template #empty>
+        <div class="empty">No Masjids found in this radius yet.</div>
+      </ng-template>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,12 @@
+<div class="admin">
+  <aside class="sidebar card">
+    <div class="side-title">{{ 'nav.admin' | translate }}</div>
+    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'admin.dashboard' | translate }}</a>
+    <a routerLink="/admin/submissions" routerLinkActive="active">{{ 'admin.pending' | translate }}</a>
+    <a routerLink="/admin/imams" routerLinkActive="active">{{ 'admin.imams' | translate }}</a>
+  </aside>
+
+  <section class="content">
+    <router-outlet></router-outlet>
+  </section>
+</div>

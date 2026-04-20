@@ -1,0 +1,32 @@
+<div class="panel-head">
+  <div class="h">{{ 'qibla.title' | translate }}</div>
+  <div class="sub">{{ 'qibla.calibration_text' | translate }}</div>
+</div>
+
+<div class="qibla">
+  <div class="permission" *ngIf="supported && permissionNeeded && !permissionGranted">
+    <div class="hint">Compass permission is required on this device.</div>
+    <button class="pill" type="button" (click)="enableCompass()">Enable Compass</button>
+  </div>
+
+  <div class="dial">
+    <div class="needle" [style.transform]="needleRotation"></div>
+    <div class="center"></div>
+    <div class="tick n">N</div>
+    <div class="tick e">E</div>
+    <div class="tick s">S</div>
+    <div class="tick w">W</div>
+  </div>
+
+  <div class="stats">
+    <div class="pill">
+      {{ 'qibla.bearing' | translate }}:
+      <strong>{{ qibla === null ? '-' : (qibla | number : '1.0-0') + '°' }}</strong>
+    </div>
+    <div class="pill" *ngIf="supported && permissionGranted">
+      {{ 'qibla.heading' | translate }}:
+      <strong>{{ heading === null ? '-' : (heading | number : '1.0-0') + '°' }}</strong>
+    </div>
+    <div class="hint" *ngIf="!supported">{{ 'qibla.tip' | translate }}</div>
+  </div>
+</div>

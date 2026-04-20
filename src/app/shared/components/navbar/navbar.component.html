@@ -1,0 +1,61 @@
+<header class="nav">
+  <div class="overlay" *ngIf="mobileOpen" (click)="closeMobile()"></div>
+
+  <div class="container nav-inner">
+    <button class="hamburger" type="button" aria-label="Menu" (click)="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="brand" routerLink="/">
+      <img class="logo" src="assets/logo.svg" alt="QiblaF" />
+      <div class="brand-text">
+        <div class="title">{{ 'app.title' | translate }}</div>
+        <div class="tagline">{{ 'app.tagline' | translate }}</div>
+      </div>
+    </a>
+
+    <nav class="links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.home' | translate }}</a>
+      <a routerLink="/submit" routerLinkActive="active">{{ 'nav.submit' | translate }}</a>
+      <ng-container *ngIf="auth.me$ | async as me; else loggedOutLinks">
+        <a routerLink="/admin" routerLinkActive="active" *ngIf="me.role === 'super_admin' || me.role === 'local_admin'">{{ 'nav.admin' | translate }}</a>
+        <a routerLink="/staff" routerLinkActive="active" *ngIf="me.role === 'imam' || me.role === 'moazzin'">{{ 'nav.staff' | translate }}</a>
+        <button class="link-btn" type="button" (click)="logout()">Logout</button>
+      </ng-container>
+      <ng-template #loggedOutLinks>
+        <a routerLink="/login" routerLinkActive="active">{{ 'nav.login' | translate }}</a>
+      </ng-template>
+
+      <div class="lang">
+        <button type="button" (click)="setLang('en')">EN</button>
+        <button type="button" (click)="setLang('hi')">HI</button>
+        <button type="button" (click)="setLang('ur')">UR</button>
+      </div>
+    </nav>
+  </div>
+
+  <aside class="drawer" [class.open]="mobileOpen">
+    <div class="drawer-head">
+      <div class="drawer-title">Menu</div>
+      <button class="drawer-close" type="button" aria-label="Close" (click)="closeMobile()">×</button>
+    </div>
+
+    <nav class="drawer-links" (click)="closeMobile()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.home' | translate }}</a>
+      <a routerLink="/submit" routerLinkActive="active">{{ 'nav.submit' | translate }}</a>
+      <a routerLink="/admin" routerLinkActive="active" *ngIf="(auth.me$ | async)?.role === 'super_admin' || (auth.me$ | async)?.role === 'local_admin'">{{ 'nav.admin' | translate }}</a>
+      <a routerLink="/staff" routerLinkActive="active" *ngIf="(auth.me$ | async)?.role === 'imam' || (auth.me$ | async)?.role === 'moazzin'">{{ 'nav.staff' | translate }}</a>
+      <a routerLink="/login" routerLinkActive="active" *ngIf="!(auth.me$ | async)">{{ 'nav.login' | translate }}</a>
+      <button class="drawer-logout" type="button" *ngIf="auth.me$ | async" (click)="logout()">Logout</button>
+    </nav>
+
+    <div class="drawer-lang">
+      <div class="drawer-sub">Language</div>
+      <div class="lang">
+        <button type="button" (click)="setLang('en')">EN</button>
+        <button type="button" (click)="setLang('hi')">HI</button>
+        <button type="button" (click)="setLang('ur')">UR</button>
+      </div>
+    </div>
+  </aside>
+</header>

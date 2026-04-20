@@ -1,0 +1,48 @@
+<div class="card panel" *ngIf="loading">
+  <app-loader></app-loader>
+</div>
+
+<div class="grid" *ngIf="!loading && masjid">
+  <section class="card hero">
+    <div class="hero-main">
+      <div class="title">
+        {{ masjid.name }}
+        <span class="pill verified" *ngIf="masjid.is_verified">Verified</span>
+      </div>
+      <div class="addr">{{ masjid.address }}</div>
+      <div class="meta">
+        <span class="pill">{{ masjid.area_name || masjid.city || '-' }}</span>
+        <span class="pill" *ngIf="masjid.qibla_bearing">Qibla: {{ masjid.qibla_bearing | number : '1.0-0' }}°</span>
+      </div>
+
+      <div class="actions">
+        <a class="pill" target="_blank" rel="noreferrer" [href]="'https://www.google.com/maps/dir/?api=1&destination=' + masjid.lat + ',' + masjid.lng">
+          {{ 'nearby.directions' | translate }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card panel">
+    <div class="panel-head">
+      <div class="h">{{ 'masjid.timings' | translate }}</div>
+      <div class="pill freshness" [class.stale]="staleTimings">
+        {{ staleTimings ? ('masjid.stale' | translate) : ('masjid.fresh' | translate) }}
+      </div>
+      <div class="pill next" *ngIf="nextPrayerLabel">
+        {{ 'masjid.next' | translate }}: <strong>{{ nextPrayerLabel }}</strong> • {{ nextPrayerCountdown }}
+      </div>
+    </div>
+
+    <div class="table" *ngIf="masjid.timings">
+      <div class="row"><div>Fajr</div><div class="v">{{ masjid.timings.fajr || '-' }}</div></div>
+      <div class="row"><div>Dhuhr</div><div class="v">{{ masjid.timings.dhuhr || '-' }}</div></div>
+      <div class="row"><div>Asr</div><div class="v">{{ masjid.timings.asr || '-' }}</div></div>
+      <div class="row"><div>Maghrib</div><div class="v">{{ masjid.timings.maghrib || '-' }}</div></div>
+      <div class="row"><div>Isha</div><div class="v">{{ masjid.timings.isha || '-' }}</div></div>
+      <div class="row highlight"><div>{{ 'masjid.jumma' | translate }}</div><div class="v">{{ masjid.timings.jumma || '-' }}</div></div>
+      <div class="updated" *ngIf="masjid.timings.updated_at">Updated: {{ masjid.timings.updated_at | date : 'medium' }}</div>
+    </div>
+  </section>
+</div>
+

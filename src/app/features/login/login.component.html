@@ -1,0 +1,24 @@
+<section class="card panel">
+  <div class="h">{{ 'nav.login' | translate }}</div>
+
+  <div class="h2">Imam OTP Login</div>
+  <div class="sub">Request OTP on email and login (Imam only).</div>
+
+  <form class="form" (ngSubmit)="verifyOtp()" [formGroup]="otpForm">
+    <div class="row">
+      <label>Email</label>
+      <input formControlName="email" placeholder="imam@example.com" />
+    </div>
+    <div class="row">
+      <label>OTP code</label>
+      <input formControlName="code" placeholder="123456" />
+    </div>
+    <div class="actions">
+      <app-custom-button type="button" variant="ghost" (click)="requestOtp()">Request OTP</app-custom-button>
+      <app-custom-button type="submit">Verify & Login</app-custom-button>
+    </div>
+    <div class="ok" *ngIf="otpMsg">{{ otpMsg }}</div>
+    <div class="pill" *ngIf="otpDevCode">Dev OTP: <strong>{{ otpDevCode }}</strong></div>
+    <div class="err" *ngIf="otpError">{{ otpError }}</div>
+  </form>
+</section>

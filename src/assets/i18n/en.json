@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "QiblaF",
+    "tagline": "Masjid finder, Qibla direction, and prayer times — built for speed and clarity."
+  },
+  "nav": {
+    "home": "Home",
+    "submit": "Add Mosque",
+    "admin": "Admin",
+    "staff": "Staff",
+    "login": "Login"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "registered": "Registered Masjids",
+    "pending": "Pending Requests",
+    "imams": "Imams"
+  },
+  "qibla": {
+    "title": "Qibla Direction",
+    "calibration": "Calibration",
+    "calibration_text": "Move your phone in a figure-8 motion and keep it away from magnets/metal for better accuracy.",
+    "bearing": "Qibla bearing",
+    "heading": "Device heading",
+    "tip": "Tip: If compass is not supported, use the bearing + a physical compass."
+  },
+  "nearby": {
+    "title": "Nearby Masjids",
+    "using_location": "Using your location",
+    "enable_location": "Enable location to see Masjids within 2 km.",
+    "distance": "Distance",
+    "directions": "Get Directions"
+  },
+  "masjid": {
+    "timings": "Prayer Timings",
+    "jumma": "Jumma",
+    "fresh": "Updated recently",
+    "stale": "Not updated in 30+ days",
+    "next": "Next prayer"
+  }
+}

@@ -1,0 +1,77 @@
+<section class="card panel">
+  <div class="head">
+    <div class="h">Imam Directory</div>
+    <div class="sub">Imam details come from “Add Mosque” submission and are verified by admin.</div>
+  </div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="q" placeholder="Search mosque / imam / phone" />
+    <input [(ngModel)]="city" placeholder="City (optional)" />
+    <select [(ngModel)]="hasImam">
+      <option value="all">All</option>
+      <option value="yes">Has imam</option>
+      <option value="no">No imam</option>
+    </select>
+    <app-custom-button type="button" variant="ghost" (click)="page = 1; reload()">Apply</app-custom-button>
+    <div class="muted">Total: {{ total }}</div>
+  </div>
+
+  <app-loader *ngIf="loading"></app-loader>
+  <div class="err" *ngIf="error">{{ error }}</div>
+  <div class="ok" *ngIf="success">{{ success }}</div>
+
+  <div class="table" *ngIf="!loading">
+    <div class="thead">
+      <div>Mosque</div>
+      <div>City/Area</div>
+      <div>Imam</div>
+      <div>Contact</div>
+      <div></div>
+    </div>
+
+    <div class="trow" *ngFor="let r of rows">
+      <div class="cell">
+        <div class="name">{{ r.masjid_name }}</div>
+      </div>
+      <div class="cell">
+        <div class="meta">{{ r.city || '-' }} • {{ r.area_name || '-' }}</div>
+      </div>
+
+      <div class="cell" *ngIf="editingMasjidId !== r.masjid_id; else editName">
+        <div class="meta">{{ r.imam_name || '-' }}</div>
+        <div class="small">{{ r.imam_email || '-' }}</div>
+      </div>
+      <ng-template #editName>
+        <div class="edit">
+          <input placeholder="Imam name" [formControl]="form.controls.imam_name" />
+          <input placeholder="Imam email" [formControl]="form.controls.imam_email" />
+        </div>
+      </ng-template>
+
+      <div class="cell" *ngIf="editingMasjidId !== r.masjid_id; else editPhone">
+        <div class="meta">{{ r.imam_phone || '-' }}</div>
+      </div>
+      <ng-template #editPhone>
+        <div class="edit">
+          <input placeholder="Imam phone" [formControl]="form.controls.imam_phone" />
+        </div>
+      </ng-template>
+
+      <div class="cell actions">
+        <ng-container *ngIf="editingMasjidId !== r.masjid_id; else editActions">
+          <app-custom-button type="button" variant="ghost" (click)="startEdit(r)">Edit</app-custom-button>
+        </ng-container>
+        <ng-template #editActions>
+          <app-custom-button type="button" (click)="save(r)">Save</app-custom-button>
+          <app-custom-button type="button" variant="ghost" (click)="cancelEdit()">Cancel</app-custom-button>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="pager" *ngIf="!loading && total > pageSize">
+    <app-custom-button type="button" variant="ghost" (click)="prev()" [disabled]="page <= 1">Prev</app-custom-button>
+    <div class="muted">Page {{ page }}</div>
+    <app-custom-button type="button" variant="ghost" (click)="next()" [disabled]="page >= maxPage">Next</app-custom-button>
+  </div>
+</section>

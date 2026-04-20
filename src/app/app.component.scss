@@ -1,0 +1,9 @@
+.app-main {
+  padding: 18px 0 24px;
+}
+
+@media (min-width: 900px) {
+  .app-main {
+    padding-bottom: 24px;
+  }
+}

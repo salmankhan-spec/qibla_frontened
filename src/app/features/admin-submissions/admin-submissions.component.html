@@ -1,0 +1,40 @@
+<section class="card panel">
+  <div class="head">
+    <div class="h">{{ 'nav.admin' | translate }}</div>
+    <div class="sub">Pending Masjid submissions for approval</div>
+  </div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="q" placeholder="Search mosque / imam / city" />
+    <app-custom-button type="button" variant="ghost" (click)="page = 1; reload()">Search</app-custom-button>
+    <div class="muted">Total: {{ total }}</div>
+  </div>
+
+  <app-loader *ngIf="loading"></app-loader>
+  <div class="err" *ngIf="error">{{ error }}</div>
+
+  <div class="list" *ngIf="!loading">
+    <div class="item" *ngFor="let s of subs">
+      <div class="meta">
+        <div class="name">{{ s.name }}</div>
+        <div class="addr">{{ s.address }}</div>
+        <div class="small">{{ s.city || '-' }} • {{ s.area_name || '-' }} • {{ s.created_at | date : 'medium' }}</div>
+        <div class="small">Pin: {{ s.lat }}, {{ s.lng }}</div>
+        <div class="small" *ngIf="s.imam_email || s.imam_name || s.imam_phone">
+          Imam: {{ s.imam_name || '-' }} • {{ s.imam_email || '-' }} • {{ s.imam_phone || '-' }}
+        </div>
+      </div>
+      <div class="actions">
+        <app-custom-button variant="primary" (click)="approve(s.id)">Approve</app-custom-button>
+        <app-custom-button variant="danger" (click)="reject(s.id)">Reject</app-custom-button>
+      </div>
+    </div>
+    <div class="empty" *ngIf="!subs.length">No pending submissions.</div>
+  </div>
+
+  <div class="pager" *ngIf="!loading && total > pageSize">
+    <app-custom-button type="button" variant="ghost" (click)="prev()" [disabled]="page <= 1">Prev</app-custom-button>
+    <div class="muted">Page {{ page }}</div>
+    <app-custom-button type="button" variant="ghost" (click)="next()" [disabled]="page >= maxPage">Next</app-custom-button>
+  </div>
+</section>

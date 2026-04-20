@@ -1,0 +1,45 @@
+.admin {
+  display: grid;
+  gap: 16px;
+}
+
+.sidebar {
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.side-title {
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.sidebar a {
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  background: rgba(7, 31, 24, 0.15);
+}
+
+.sidebar a.active {
+  color: var(--text);
+  border-color: rgba(34, 211, 238, 0.22);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .admin {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 86px;
+  }
+}
+

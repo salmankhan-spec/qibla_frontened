@@ -1,0 +1,36 @@
+<section class="card panel">
+  <div class="head">
+    <div class="h">{{ 'nav.staff' | translate }}</div>
+    <div class="sub">You can only update prayer timings for your assigned Masjid.</div>
+  </div>
+
+  <div class="controls" *ngIf="masjids.length">
+    <label>Masjid</label>
+    <select [(ngModel)]="selectedMasjidId" (change)="patchFromSelected()">
+      <option *ngFor="let m of masjids" [value]="m.id">{{ m.name }} ({{ m.city || '-' }})</option>
+    </select>
+  </div>
+
+  <div class="muted" *ngIf="!masjids.length">No Masjid assigned yet. Contact admin.</div>
+
+  <form class="form" *ngIf="masjids.length" (ngSubmit)="save()" [formGroup]="form">
+    <div class="grid2">
+      <div class="row"><label>Fajr</label><input type="time" formControlName="fajr" /></div>
+      <div class="row"><label>Dhuhr</label><input type="time" formControlName="dhuhr" /></div>
+    </div>
+    <div class="grid2">
+      <div class="row"><label>Asr</label><input type="time" formControlName="asr" /></div>
+      <div class="row"><label>Maghrib</label><input type="time" formControlName="maghrib" /></div>
+    </div>
+    <div class="grid2">
+      <div class="row"><label>Isha</label><input type="time" formControlName="isha" /></div>
+      <div class="row"><label>Jumma</label><input type="time" formControlName="jumma" /></div>
+    </div>
+
+    <div class="actions">
+      <app-custom-button type="submit">Save</app-custom-button>
+    </div>
+    <div class="ok" *ngIf="msg">{{ msg }}</div>
+    <div class="err" *ngIf="err">{{ err }}</div>
+  </form>
+</section>

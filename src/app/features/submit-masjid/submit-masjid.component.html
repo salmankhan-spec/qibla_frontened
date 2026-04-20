@@ -1,0 +1,75 @@
+<section class="card panel">
+  <div class="h">{{ 'nav.submit' | translate }}</div>
+  <div class="sub">Your submission goes to admin approval before publishing.</div>
+
+  <form class="form" (ngSubmit)="submit()" [formGroup]="form">
+    <div class="row">
+      <label>Masjid name</label>
+      <input formControlName="name" placeholder="e.g., Jamia Masjid" />
+    </div>
+    <div class="row">
+      <label>Address</label>
+      <input formControlName="address" placeholder="Street, area, landmark" />
+    </div>
+    <div class="grid2">
+      <div class="row">
+        <label>City</label>
+        <input formControlName="city" placeholder="City" />
+      </div>
+      <div class="row">
+        <label>Area</label>
+        <input formControlName="area_name" placeholder="Area name" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="row">
+        <label>Latitude</label>
+        <input type="number" formControlName="lat" />
+      </div>
+      <div class="row">
+        <label>Longitude</label>
+        <input type="number" formControlName="lng" />
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Imam/Moazzin contact</label>
+      <input formControlName="imam_or_moazzin_contact" placeholder="+91..." />
+    </div>
+
+    <div class="grid2">
+      <div class="row">
+        <label>Imam name (optional)</label>
+        <input formControlName="imam_name" placeholder="Imam name" />
+      </div>
+      <div class="row">
+        <label>Imam email (optional)</label>
+        <input formControlName="imam_email" placeholder="imam@example.com" />
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Imam phone (optional)</label>
+      <input formControlName="imam_phone" placeholder="+91..." />
+    </div>
+
+    <div class="row">
+      <label>Photo URLs (comma separated)</label>
+      <input formControlName="photosCsv" placeholder="https://..., https://..." />
+    </div>
+
+    <div class="row">
+      <label>Details</label>
+      <textarea formControlName="details" rows="4" placeholder="Any notes for admin"></textarea>
+    </div>
+
+    <div class="actions">
+      <app-custom-button type="button" variant="ghost" (click)="useMyLocation()">Use my location</app-custom-button>
+      <app-custom-button type="submit" [disabled]="submitting">Submit</app-custom-button>
+    </div>
+
+    <div class="ok" *ngIf="done">Submitted. Thank you.</div>
+    <div class="err" *ngIf="error">{{ error }}</div>
+  </form>
+</section>

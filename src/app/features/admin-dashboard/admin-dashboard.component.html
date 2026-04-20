@@ -1,0 +1,60 @@
+<section class="card panel">
+  <div class="head">
+    <div class="h">{{ 'admin.dashboard' | translate }}</div>
+    <div class="sub">Overview for registered Masjids and pending approvals.</div>
+  </div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="q" placeholder="Search mosque / city" />
+    <app-custom-button type="button" variant="ghost" (click)="page = 1; reload()">Search</app-custom-button>
+  </div>
+
+  <app-loader *ngIf="loading"></app-loader>
+  <div class="err" *ngIf="error">{{ error }}</div>
+
+  <div class="stats" *ngIf="!loading">
+    <div class="stat card">
+      <div class="k">{{ 'admin.registered' | translate }}</div>
+      <div class="v">{{ masjidTotal }}</div>
+    </div>
+    <div class="stat card">
+      <div class="k">{{ 'admin.pending' | translate }}</div>
+      <div class="v">{{ pendingTotal }}</div>
+    </div>
+  </div>
+
+  <div class="section" *ngIf="!loading">
+    <div class="sh">{{ 'admin.registered' | translate }}</div>
+    <div class="list" *ngIf="masjids.length; else noneMasjid">
+      <div class="row" *ngFor="let m of masjids">
+        <div class="name">
+          {{ m.name }}
+          <span class="pill verified" *ngIf="m.is_verified">Verified</span>
+        </div>
+        <div class="meta">{{ m.city || '-' }} • {{ m.area_name || '-' }} • {{ m.address }}</div>
+      </div>
+    </div>
+    <ng-template #noneMasjid>
+      <div class="muted">No Masjids registered yet.</div>
+    </ng-template>
+  </div>
+
+  <div class="section" *ngIf="!loading">
+    <div class="sh">{{ 'admin.pending' | translate }}</div>
+    <div class="list" *ngIf="pending.length; else nonePending">
+      <div class="row" *ngFor="let s of pending">
+        <div class="name">{{ s.name }}</div>
+        <div class="meta">{{ s.city || '-' }} • {{ s.area_name || '-' }} • {{ s.address }}</div>
+      </div>
+    </div>
+    <ng-template #nonePending>
+      <div class="muted">No pending requests.</div>
+    </ng-template>
+  </div>
+
+  <div class="pager" *ngIf="!loading && (masjidTotal > pageSize || pendingTotal > pageSize)">
+    <app-custom-button type="button" variant="ghost" (click)="prev()" [disabled]="page <= 1">Prev</app-custom-button>
+    <div class="muted">Page {{ page }}</div>
+    <app-custom-button type="button" variant="ghost" (click)="next()" [disabled]="page >= maxPage">Next</app-custom-button>
+  </div>
+</section>

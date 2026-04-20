@@ -1,0 +1,67 @@
+.panel {
+  padding: 16px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+.head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.h {
+  font-weight: 850;
+}
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+.controls {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+label {
+  font-size: 13px;
+  color: var(--muted);
+}
+select,
+input {
+  border: 1px solid var(--border);
+  background: rgba(7, 31, 24, 0.25);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 12px;
+  outline: none;
+}
+.form {
+  display: grid;
+  gap: 12px;
+}
+.grid2 {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.row {
+  display: grid;
+  gap: 8px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+.ok {
+  color: rgba(22, 199, 132, 0.95);
+}
+.err {
+  color: rgba(255, 90, 121, 0.95);
+}
+.muted {
+  color: var(--muted);
+  padding: 10px 0;
+}
+

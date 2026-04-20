@@ -1,0 +1,79 @@
+<section class="card panel">
+  <div class="head">
+    <div class="h">{{ 'admin.manage_staff' | translate }}</div>
+    <div class="sub">Assign Imam/Moazzin to a Masjid and generate login credentials.</div>
+  </div>
+
+  <app-loader *ngIf="loading"></app-loader>
+
+  <div class="controls" *ngIf="!loading">
+    <label>Masjid</label>
+    <select [(ngModel)]="selectedMasjidId" (change)="loadStaff()">
+      <option *ngFor="let m of masjids" [value]="m.id">{{ m.name }} ({{ m.city || '-' }})</option>
+    </select>
+  </div>
+
+  <form class="form" *ngIf="!loading" (ngSubmit)="add()" [formGroup]="form">
+    <div class="grid2">
+      <div class="row">
+        <label>Email</label>
+        <input formControlName="email" placeholder="imam@..." />
+      </div>
+      <div class="row">
+        <label>Name</label>
+        <input formControlName="full_name" placeholder="Full name" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="row">
+        <label>Phone</label>
+        <input formControlName="phone" placeholder="+91..." />
+      </div>
+      <div class="row">
+        <label>Password (optional)</label>
+        <input formControlName="password" placeholder="Leave empty to auto-generate" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="row">
+        <label>User role</label>
+        <select formControlName="user_role">
+          <option value="imam">imam</option>
+          <option value="moazzin">moazzin</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Masjid staff role</label>
+        <select formControlName="staff_role">
+          <option value="imam">imam</option>
+          <option value="moazzin">moazzin</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <app-custom-button type="submit">Add / Assign</app-custom-button>
+    </div>
+
+    <div class="ok" *ngIf="msg">{{ msg }}</div>
+    <div class="err" *ngIf="err">{{ err }}</div>
+  </form>
+
+  <div class="list" *ngIf="!loading">
+    <div class="sh">Current staff</div>
+    <div class="item" *ngFor="let s of staff">
+      <div class="meta">
+        <div class="name">{{ s.full_name || s.email }}</div>
+        <div class="small">{{ s.email }} • {{ s.user_role }} • {{ s.staff_role }} • {{ s.phone || '-' }}</div>
+        <div class="small">User ID: {{ s.user_id }}</div>
+      </div>
+      <div class="actions">
+        <app-custom-button variant="danger" type="button" (click)="remove(s.user_id)">Remove</app-custom-button>
+      </div>
+    </div>
+    <div class="muted" *ngIf="!staff.length">No staff assigned yet.</div>
+  </div>
+</section>
+

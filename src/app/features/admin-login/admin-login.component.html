@@ -1,0 +1,20 @@
+<section class="card panel">
+  <div class="h">Admin Login</div>
+  <div class="sub">Super admin / Local admin password login.</div>
+
+  <form class="form" (ngSubmit)="login()" [formGroup]="form">
+    <div class="row">
+      <label>Email</label>
+      <input formControlName="email" placeholder="admin@example.com" />
+    </div>
+    <div class="row">
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="••••••••" />
+    </div>
+    <div class="actions">
+      <app-custom-button type="submit" [disabled]="loading">Login</app-custom-button>
+    </div>
+    <div class="err" *ngIf="error">{{ error }}</div>
+  </form>
+</section>
+

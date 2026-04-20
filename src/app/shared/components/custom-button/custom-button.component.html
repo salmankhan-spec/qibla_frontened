@@ -1,0 +1,5 @@
+<button class="btn" [class.primary]="variant === 'primary'" [class.ghost]="variant === 'ghost'" [class.danger]="variant === 'danger'" [type]="type" [disabled]="disabled">
+  <ng-content></ng-content>
+  <span *ngIf="label">{{ label }}</span>
+</button>
+

@@ -1,0 +1,30 @@
+src/
+├── app/
+│   ├── core/
+│   │   ├── services/
+│   │   └── interceptors/
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── custom-button/
+│   │   │   │   ├── custom-button.component.ts
+│   │   │   │   ├── custom-button.component.html
+│   │   │   │   └── custom-button.component.scss
+│   │   │   └── loader/
+│   │   │       ├── loader.component.ts
+│   │   │       ├── loader.component.html
+│   │   │       └── loader.component.scss
+│   ├── features/
+│   │   ├── dashboard/
+│   │   │   ├── components/      # Dashboard specific components
+│   │   │   │   ├── stats-card/
+│   │   │   │   │   ├── stats-card.component.ts
+│   │   │   │   │   ├── stats-card.component.html
+│   │   │   │   │   └── stats-card.component.scss
+│   │   │   ├── dashboard.component.ts
+│   │   │   ├── dashboard.component.html
+│   │   │   └── dashboard.component.scss
+│   ├── app.component.ts
+│   ├── app.component.html
+│   └── app.component.scss
+├── assets/
+└── styles.scss                 # Global Styles/Variables
